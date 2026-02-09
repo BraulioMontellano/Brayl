@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Para ti mi mugrosita💖</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(circle at top, #1a0826, #05000a);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 20% 20%, rgba(255, 105, 180, .15), transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(255, 182, 193, .12), transparent 40%);
+            animation: glow 12s ease-in-out infinite alternate;
+            z-index: -1;
+        }
+
+        @keyframes glow {
+            from {
+                opacity: .6;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .particles span {
+            position: fixed;
+            font-size: 20px;
+            animation: float 12s linear infinite;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(110vh) rotate(0deg);
+            }
+
+            to {
+                transform: translateY(-10vh) rotate(360deg);
+            }
+        }
+
+        .container {
+            text-align: center;
+            padding: 120px 20px 60px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 5vw, 4.2rem);
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+            text-shadow: 0 10px 40px rgba(255, 105, 180, .5);
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        button {
+            font-size: 1.2rem;
+            padding: 16px 44px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all .4s cubic-bezier(.19, 1, .22, 1);
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #ff5fa2, #ffc1dc);
+            color: #2b0033;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, .6);
+        }
+
+        #yesBtn:hover {
+            transform: translateY(-4px) scale(1.12);
+            box-shadow: 0 30px 80px rgba(255, 105, 180, .9);
+        }
+
+        #noBtn {
+            background: rgba(255, 255, 255, .08);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, .3);
+            color: #fff;
+            position: relative;
+        }
+
+        .love-text {
+            display: none;
+            margin-top: 90px;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 3vw, 2.4rem);
+            line-height: 1.7;
+            opacity: 0;
+            animation: fadeInUp 3s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .gallery {
+            display: none;
+            margin-top: 80px;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+        }
+
+        .gallery img {
+            width: 100%;
+            border-radius: 24px;
+            cursor: pointer;
+            transition: transform .6s cubic-bezier(.19, 1, .22, 1), box-shadow .6s;
+            box-shadow: 0 25px 70px rgba(255, 0, 150, .45);
+        }
+
+        .gallery img:hover {
+            transform: scale(1.12);
+            box-shadow: 0 40px 100px rgba(255, 0, 150, .7);
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .92);
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            animation: fadeIn .4s ease;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 26px;
+            animation: zoomIn .6s cubic-bezier(.19, 1, .22, 1);
+            box-shadow: 0 40px 120px rgba(255, 0, 150, .8);
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(.7);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="particles"></div>
+
+    <div class="container">
+        <h1 id="title" data-aos="zoom-in">💖 ¿Quieres ser mi San Valentín Mi Mugrosita? 💖</h1>
+
+        <div class="buttons" data-aos="fade-up">
+            <button id="yesBtn">Sí 💘</button>
+            <button id="noBtn">No 💔</button>
+        </div>
+
+        <div class="love-text" id="loveText">
+            <p id="typedText"></p>
+        </div>
+
+        <div class="gallery" id="gallery">
+            <img src="imagen1.jpeg" />
+            <img src="imagen2.jpeg" />
+            <img src="imagen3.jpeg" />
+        </div>
+    </div>
+
+    <div class="lightbox" id="lightbox">
+        <img id="lightboxImg" />
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script>
+        AOS.init({ once: true, duration: 1200 });
+
+        const noBtn = document.getElementById('noBtn');
+        noBtn.addEventListener('mouseenter', moveNo);
+        noBtn.addEventListener('click', moveNo);
+
+        function moveNo() {
+            noBtn.style.transform = `translate(${Math.random() * 220 - 110}px, ${Math.random() * 220 - 110}px)`;
+        }
+
+        const yesBtn = document.getElementById('yesBtn');
+        const title = document.getElementById('title');
+        const gallery = document.getElementById('gallery');
+        const loveText = document.getElementById('loveText');
+
+        yesBtn.addEventListener('click', () => {
+            title.style.display = 'none';
+            yesBtn.style.display = 'none';
+            noBtn.style.display = 'none';
+
+            loveText.style.display = 'block';
+            gallery.style.display = 'grid';
+
+            new Typed('#typedText', {
+                strings: [
+                    'Desde que llegaste a mi vida, le diste color a mi mundo 💕',
+                    'Asi mismo, siempre te he dicho que eres todo lo que habia soñado',
+                    'Por ti doy todo sin importar lo que es, por que me encanta verte siempre contenta y feliz 💖',
+                    'Aunque se que no soy perfecto, mi amor es puro y sincero',
+                    'Por otra parte, risas y sueños nunca nos van a faltar, por que eres todo para mi',
+                    'Esto no es por hoy....',
+                    'Que sigamos asi como estamos por que es lo que quiero seguir viviendo contigo para toda la vida.💖'
+                ],
+                typeSpeed: 45,
+                showCursor: false
+            });
+        });
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+
+        document.querySelectorAll('.gallery img').forEach(img => {
+            img.addEventListener('click', () => {
+                lightbox.style.display = 'flex';
+                lightboxImg.src = img.src;
+            });
+        });
+
+        lightbox.addEventListener('click', () => lightbox.style.display = 'none');
+
+        const emojis = ['💖', '💘', '💕', '💝', '🌹', '✨'];
+        const particles = document.querySelector('.particles');
+
+        for (let i = 0; i < 40; i++) {
+            const span = document.createElement('span');
+            span.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            span.style.left = Math.random() * 100 + 'vw';
+            span.style.animationDuration = 8 + Math.random() * 6 + 's';
+            particles.appendChild(span);
+        }
+    </script>
+</body>
+
+</html>
